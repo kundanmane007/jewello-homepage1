@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jewello - Customer App</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="jewelloNavigation.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+    <div class="brand">
+      <div class="brand-mark">J</div>
+      <div>
+        <div class="brand-name">JEWELLO</div>
+        <div class="brand-sub">Smart Jewellery Experience</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="navigateToNotification()" aria-label="Notifications">🔔</button>
+      <button class="icon-btn" onclick="navigateToLogout()" aria-label="Logout">↪</button>
+    </div>
+  </header>
+
+  <aside id="sideMenu" class="side-menu">
+    <div class="side-head">
+      <div class="brand-mark large">J</div>
+      <button class="close-btn" onclick="toggleMenu()">×</button>
+    </div>
+    <button onclick="go('navigateToScheme')">Saving Scheme</button>
+    <button onclick="go('navigateToBankDetails')">Bank Details</button>
+    <button onclick="go('navigateToKyc')">KYC</button>
+    <button onclick="go('navigateToRate')">Rate</button>
+    <button onclick="go('navigateSchemeRecords')">Installment Records</button>
+    <button onclick="go('navigateToCustomerCard')">Customer Card</button>
+    <button onclick="go('navigateToTransactionHistory')">Transaction History</button>
+    <button onclick="go('navigateToMyOrder')">My Order</button>
+    <button onclick="go('navigateToUserProfile')">User Profile</button>
+    <button onclick="go('navigateToDigitalGold')">Digital Gold</button>
+    <button onclick="go('navigateToCatalogues')">Catalogues</button>
+    <button onclick="go('navigateToQuickPurchase')">Quick Purchase</button>
+    <button onclick="go('navigateToSetting')">Settings</button>
+    <button onclick="go('navigateToLogout')" class="logout">Logout</button>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">WELCOME TO JEWELLO</span>
+        <h1>Everything for your<br><strong>Jewellery Journey.</strong></h1>
+        <p>Manage schemes, rates, KYC, orders and customer services from one simple place.</p>
+        <button class="primary" onclick="navigateToScheme()">Explore Saving Scheme →</button>
+      </div>
+      <div class="hero-art">
+        <div class="ring">◯</div>
+        <div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <div><span>QUICK ACCESS</span><h2>Services</h2></div>
+        <button class="text-btn" onclick="toggleMenu()">View all →</button>
+      </div>
+
+      <div class="service-grid">
+        <button class="service" onclick="navigateToScheme()"><span>💰</span><b>Saving Scheme</b><small>Manage your scheme</small></button>
+        <button class="service" onclick="navigateToRate()"><span>⚖</span><b>Gold Rate</b><small>Check today's rate</small></button>
+        <button class="service" onclick="navigateToKyc()"><span>✓</span><b>KYC</b><small>Update KYC details</small></button>
+        <button class="service" onclick="navigateToBankDetails()"><span>▣</span><b>Bank Details</b><small>Manage bank account</small></button>
+        <button class="service" onclick="navigateSchemeRecords()"><span>▤</span><b>Records</b><small>View installments</small></button>
+        <button class="service" onclick="navigateToCustomerCard()"><span>▰</span><b>Customer Card</b><small>View customer details</small></button>
+        <button class="service" onclick="navigateToMyOrder()"><span>🛍</span><b>My Orders</b><small>Track your orders</small></button>
+        <button class="service" onclick="navigateToDigitalGold()"><span>◆</span><b>Digital Gold</b><small>Manage digital gold</small></button>
+      </div>
+    </section>
+
+    <section class="promo">
+      <div>
+        <span class="eyebrow">JEWELLO SERVICES</span>
+        <h2>Simple. Secure. Jewellery-focused.</h2>
+        <p>Quick access to the features customers use most.</p>
+      </div>
+      <button class="light-btn" onclick="navigateToCatalogues()">Browse Catalogues →</button>
+    </section>
+
+    <section class="section lower">
+      <div class="section-title"><div><span>MORE</span><h2>Customer Tools</h2></div></div>
+      <div class="mini-grid">
+        <button onclick="navigateToTransactionHistory()">Transaction History</button>
+        <button onclick="navigateToUserProfile()">My Profile</button>
+        <button onclick="navigateToQuickPurchase()">Quick Purchase</button>
+        <button onclick="navigateToFeedback()">Feedback</button>
+        <button onclick="navigateToPanchang()">Panchang</button>
+        <button onclick="navigateToSetting()">Settings</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>Powered by <strong>Acme Infovision Systems Pvt. Ltd.</strong></footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('sideMenu').classList.toggle('open');
+}
+function go(fn) {
+  if (typeof window[fn] === 'function') window[fn]();
+  toggleMenu();
+}
+</script>
+</body>
+</html>
